@@ -1,4 +1,3 @@
-var assign = require('object-assign');
 var postcssImport = require('postcss-import');
 var isGlob = require('is-glob');
 var resolveGlob = require('./lib/resolve-glob');
@@ -10,10 +9,11 @@ function resolve(id) {
 }
 
 var plugin = opts => {
-    opts = assign({
+    opts = {
         prefix: false,
-        extensions: '.css'
-    }, opts);
+        extensions: '.css',
+        ...opts
+    };
 
     opts.resolve = resolve;
 
@@ -45,7 +45,6 @@ var plugin = opts => {
     return {
         postcssPlugin: 'postcss-easy-import',
         Once(root, options) {
-            // eslint-disable-next-line new-cap
             return postcssImport(opts).Once(root, options);
         }
     };

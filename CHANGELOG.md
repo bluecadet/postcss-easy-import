@@ -1,5 +1,14 @@
 ### HEAD
 
+### 5.0.0
+
+* Fork as `@bluecadet/post-css-easy-import`
+* Update minimum Node version to `>=22.17.0` (major)
+* Update `postcss-import` to `^17.0.1` (major)
+* Replace `globby` with native `fs.promises.glob`
+* Remove `lodash`, `object-assign` and `pify` dependencies
+* Replace `ava` and `eslint` with the built-in `node:test` runner
+
 ### 4.0.0
 
 * Update `postcss` to `^8.4.0` (major)

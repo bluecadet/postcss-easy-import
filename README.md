@@ -1,16 +1,18 @@
-# postcss-easy-import [![Build Status][ci-img]][ci]
+# @bluecadet/post-css-easy-import
+
+Fork of [postcss-easy-import](https://github.com/TrySound/postcss-easy-import) updated for PostCSS 8 and Node 22+.
 
 [PostCSS] plugin to inline @import rules content with extra features.
 
 [postcss-import]: https://github.com/postcss/postcss-import
 [PostCSS]: https://github.com/postcss/postcss
-[ci-img]: https://travis-ci.org/TrySound/postcss-easy-import.svg
-[ci]: https://travis-ci.org/TrySound/postcss-easy-import
 
 ## Usage
 
+Requires Node.js `>=22.17.0` and PostCSS 8.
+
 ```js
-postcss([ require('postcss-easy-import') ])
+postcss([ require('@bluecadet/post-css-easy-import') ])
 ```
 
 See [PostCSS] docs for examples for your environment.
@@ -18,7 +20,7 @@ See [PostCSS] docs for examples for your environment.
 ## Resolving files with globs
 
 The path to the file will be checked and if it contains a glob it will be used
-to locate it. These can be mixed and matched with normal module paths:
+to locate it (via Node's native [`fs.glob`](https://nodejs.org/api/fs.html#fspromisesglobpattern-options)). These can be mixed and matched with normal module paths:
 
 ```css
 @import "suitcss-utils-display"; /* node_modules */

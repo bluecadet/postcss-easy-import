@@ -1,119 +1,115 @@
-import test from 'ava';
-import easyImport from '../';
-import path from 'path';
-import postcss from 'postcss';
+const test = require('node:test');
+const assert = require('node:assert');
+const easyImport = require('..');
+const path = require('path');
+const postcss = require('postcss');
 
 const msg = err => 'postcss-easy-import: ' + err;
 
-// for tests to work with ava >=0.18
 process.chdir(__dirname);
 
-function preprocess(input, output, opts, t) {
+function preprocess(input, output, opts) {
     return postcss([ easyImport(opts) ]).process(input)
         .then(result => {
-            t.is(result.css, output);
-            t.is(result.warnings().length, 0);
+            assert.strictEqual(result.css, output);
+            assert.strictEqual(result.warnings().length, 0);
         });
 }
 
-test('should fail on incorrect \'prefix\'', t => {
-    t.throws(() => {
+test('should fail on incorrect \'prefix\'', () => {
+    assert.throws(() => {
         easyImport({
             prefix: 1
         });
-    }, msg('\'prefix\' option should be a string or false'));
+    }, { message: msg('\'prefix\' option should be a string or false') });
 });
 
-test('should not fail on correct \'prefix\'', t => {
-    t.notThrows(() => {
+test('should not fail on correct \'prefix\'', () => {
+    assert.doesNotThrow(() => {
         easyImport({
             prefix: 'some string'
         });
     });
 
-    t.notThrows(() => {
+    assert.doesNotThrow(() => {
         easyImport({
             prefix: false
         });
     });
 });
 
-test('should fail on incorrect \'extensions\'', t => {
+test('should fail on incorrect \'extensions\'', () => {
     const error = msg(
         '\'extensions\' option should be string or array of strings'
     );
 
-    t.throws(() => {
+    assert.throws(() => {
         easyImport({
             extensions: 1
         });
-    }, error);
+    }, { message: error });
 
-    t.throws(() => {
+    assert.throws(() => {
         easyImport({
             extensions: ''
         });
-    }, error);
+    }, { message: error });
 
-    t.throws(() => {
+    assert.throws(() => {
         easyImport({
             extensions: []
         });
-    }, error);
+    }, { message: error });
 
-    t.throws(() => {
+    assert.throws(() => {
         easyImport({
             extensions: ['']
         });
-    }, error);
+    }, { message: error });
 });
 
-test('should not fail on correct \'extensions\'', t => {
-    t.notThrows(() => {
+test('should not fail on correct \'extensions\'', () => {
+    assert.doesNotThrow(() => {
         easyImport({
             extensions: '.css'
         });
     });
 
-    t.notThrows(() => {
+    assert.doesNotThrow(() => {
         easyImport({
             extensions: ['.css', '.scss']
         });
     });
 });
 
-test('should handle glob imports', t => {
+test('should handle glob imports', () => {
     return preprocess(
         '@import "./*.css";\n',
         '.bar {\n    color: green;\n}\n.foo {\n    color: red;\n}\n',
-        { root: path.resolve('./fixtures/integration') },
-        t
+        { root: path.resolve('./fixtures/integration') }
     );
 });
 
-test('should handle module imports', t => {
+test('should handle module imports', () => {
     return preprocess(
         '@import "./module/baz.css";\n',
         '.baz {\n    color: blue;\n}\n',
-        { root: path.resolve('./fixtures/integration') },
-        t
+        { root: path.resolve('./fixtures/integration') }
     );
 });
 
-test('should handle glob and module imports together', t => {
+test('should handle glob and module imports together', () => {
     return preprocess(
         '@import "./module/baz.css";\n @import "./*.css";',
-        '.baz {\n    color: blue;\n}\n .bar {\n    color: green;\n}\n .foo {\n    color: red;\n}', // eslint-disable-line max-len
-        { root: path.resolve('./fixtures/integration') },
-        t
+        '.baz {\n    color: blue;\n}\n.bar {\n    color: green;\n}\n.foo {\n    color: red;\n}',
+        { root: path.resolve('./fixtures/integration') }
     );
 });
 
-test('should import glob from node_modules', t => {
+test('should import glob from node_modules', () => {
     return preprocess(
         '@import "css.globtest/*.css"',
         '.bar {\n  color: green;\n}\n.foo {\n  color: tomato;\n}',
-        {},
-        t
+        {}
     );
 });

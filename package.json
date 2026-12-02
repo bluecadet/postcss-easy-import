@@ -1,6 +1,6 @@
 {
-  "name": "postcss-easy-import",
-  "version": "4.0.0",
+  "name": "@bluecadet/post-css-easy-import",
+  "version": "5.0.0",
   "description": "PostCSS plugin to inline @import rules content with extra features",
   "keywords": [
     "postcss",
@@ -19,27 +19,12 @@
     }
   ],
   "license": "MIT",
-  "repository": "TrySound/postcss-easy-import",
+  "repository": "bluecadet/postcss-easy-import",
   "bugs": {
-    "url": "https://github.com/TrySound/postcss-easy-import/issues"
+    "url": "https://github.com/bluecadet/postcss-easy-import/issues"
   },
-  "homepage": "https://github.com/TrySound/postcss-easy-import",
-  "dependencies": {
-    "globby": "^6.1.0",
-    "is-glob": "^4.0.0",
-    "lodash": "^4.17.4",
-    "object-assign": "^4.0.1",
-    "pify": "^3.0.0",
-    "postcss-import": "^14.0.0",
-    "resolve": "^1.1.7"
-  },
-  "devDependencies": {
-    "ava": "^0.19.1",
-    "eslint": "^3.11.1",
-    "eslint-config-postcss": "^2.0.0",
-    "postcss": "^8.4.6"
-  },
-  "peerDependencies":{
+  "homepage": "https://github.com/bluecadet/postcss-easy-import",
+  "peerDependencies": {
     "postcss": "^8.4.6"
   },
   "files": [
@@ -47,14 +32,18 @@
     "lib"
   ],
   "scripts": {
-    "test": "ava",
-    "posttest": "eslint .",
-    "prepublish": "npm test"
-  },
-  "eslintConfig": {
-    "extends": "postcss/es5"
+    "test": "node --test \"test/*.js\"",
+    "prepublishOnly": "npm test"
   },
   "engines": {
-    "node": ">=10.0.0"
+    "node": ">=22.17.0"
+  },
+  "dependencies": {
+    "is-glob": "^4.0.3",
+    "postcss-import": "^17.0.1",
+    "resolve": "^1.22.14"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.34"
   }
 }
