@@ -6,7 +6,7 @@
 * Update minimum Node version to `>=22.17.0` (major)
 * Update `postcss-import` to `^17.0.1` (major)
 * Replace `globby` with native `fs.promises.glob`
-* Remove `lodash`, `object-assign` and `pify` dependencies
+* Remove `lodash`, `object-assign`, `pify` and `is-glob` dependencies
 * Replace `ava` and `eslint` with the built-in `node:test` runner
 
 ### 4.0.0

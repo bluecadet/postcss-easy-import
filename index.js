@@ -1,5 +1,7 @@
 var postcssImport = require('postcss-import');
-var isGlob = require('is-glob');
+// ponytail: approximates is-glob (wildcards, classes, braces, extglobs); ignores
+// leading-! negation (native fs.glob matches nothing for it)
+var isGlob = id => /\*|\[.+\]|\{.+\}|[+@!]\(/.test(id);
 var resolveGlob = require('./lib/resolve-glob');
 var resolveModule = require('./lib/resolve-module');
 
